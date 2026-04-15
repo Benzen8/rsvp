@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta property="og:title" content="BenZen & Namita | Wedding Invitation">
+    <meta property="og:description" content="Join us on Saturday, 25th April at 11:30 AM. Click to RSVP!">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=1200"> <meta property="og:url" content="YOUR_GITHUB_PAGES_LINK_HERE">
+    
+    <title>BenZen & Namita | RSVP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Lato', sans-serif;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+            color: #FAF9F6;
+        }
+
+        .card {
+            text-align: center;
+            padding: 35px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 420px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            color: #D4AF37;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px 0 20px 0;
+        }
+
+        .time-unit span { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #FAF9F6; line-height: 1;}
+        .time-unit label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 1.5px; color: #D4AF37; margin-top: 5px; display: block;}
+
+        .info { font-size: 0.95rem; line-height: 1.5; margin-bottom: 25px; letter-spacing: 1px;}
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            color: #FAF9F6;
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input::placeholder { color: rgba(255, 255, 255, 0.6); }
+        input:focus { border-color: #D4AF37; background: rgba(255, 255, 255, 0.15); }
+
+        .btn-container { display: flex; flex-direction: column; gap: 10px; }
+
+        button, .btn-calendar {
+            padding: 14px;
+            font-size: 0.9rem;
+            font-family: 'Lato', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .btn-yes { background-color: #D4AF37; color: #1a1a1a; font-weight: bold; }
+        .btn-yes:hover:not(:disabled) { background-color: #e6c456; }
+        
+        .btn-no { background-color: transparent; color: #FAF9F6; border: 1px solid rgba(250, 249, 246, 0.5); }
+        .btn-no:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.1); border-color: #FAF9F6; }
+
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .btn-calendar {
+            background-color: transparent;
+            color: #D4AF37;
+            border: 1px solid #D4AF37;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .btn-calendar:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .message {
+            display: none;
+            font-size: 1.2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: #D4AF37;
+            animation: fadeIn 0.5s ease-out;
+            padding: 10px 0;
+        }
+
+        .loader {
+            display: none;
+            color: #FAF9F6;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .card { padding: 25px 20px; }
+            .input-group { flex-direction: row; }
+            #guestName { flex: 2; }
+            #guestCount { flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>BenZen & Namita</h1>
+
+        <div class="countdown" id="countdown-display">
+            <div class="time-unit"><span id="days">00</span><label>Days</label></div>
+            <div class="time-unit"><span id="hours">00</span><label>Hrs</label></div>
+            <div class="time-unit"><span id="mins">00</span><label>Mins</label></div>
+            <div class="time-unit"><span id="secs">00</span><label>Secs</label></div>
+        </div>
+        
+        <div class="info">
+            <p>Saturday, 25th April | 11:30 AM</p>
+            <p style="margin-top: 8px; font-size: 0.8rem; color: #dcdcdc;">CSI Centenary Hall Mission Quarters<br>Thrissur, Kerala</p>
+        </div>
+
+        <form id="rsvpForm" name="rsvpForm">
+            <div class="input-group">
+                <input type="text" id="guestName" name="Name" placeholder="Your Name" required>
+                <input type="number" id="guestCount" name="Headcount" placeholder="Guests" min="1" max="10" required>
+            </div>
+
+            <div class="btn-container" id="action-buttons">
+                <button type="button" class="btn-yes" id="btnYes" onclick="submitRSVP('Attending')">Attending</button>
+                <button type="button" class="btn-no" id="btnNo" onclick="submitRSVP('Not Attending')">Not Attending</button>
+            </div>
+            
+            <div class="loader" id="loadingText">Securely sending your response...</div>
+        </form>
+
+        <div id="success-container" style="display: none;">
+            <p class="message" id="msg"></p>
+            <a href="#" id="calendarLink" class="btn-calendar" style="display: none;" target="_blank">Add to Calendar</a>
+        </div>
+    </div>
+
+    <script>
+        // PASTE YOUR GOOGLE SCRIPT URL HERE
+        const scriptURL = 'https://script.google.com/macros/s/AKfycby9udO0_ZTo3onOziybwMA6YOwvL6Fzwp6zOVytJRc-4Jn7zorVv2ihvrSDMpFiAxDq/exec';
+
+        // --- Calendar Generator Logic ---
+        function getCalendarLink() {
+            // Check if the user is on an iOS device
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            
+            const title = encodeURIComponent("BenZen & Namita's Wedding");
+            const details = encodeURIComponent("We can't wait to celebrate with you!");
+            const location = encodeURIComponent("CSI Centenary Hall Mission Quarters, Thrissur, Kerala");
+            
+            // 11:30 AM IST is 06:00 AM UTC
+            const startTime = "20260425T060000Z";
+            const endTime = "20260425T080000Z"; // Assuming 2 hours duration
+
+            if (isIOS) {
+                // Generate an ICS file layout for Apple Calendar
+                const icsData = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${startTime}\nDTEND:${endTime}\nSUMMARY:${decodeURIComponent(title)}\nLOCATION:${decodeURIComponent(location)}\nDESCRIPTION:${decodeURIComponent(details)}\nEND:VEVENT\nEND:VCALENDAR`;
+                return `data:text/calendar;charset=utf8,${encodeURIComponent(icsData)}`;
+            } else {
+                // Generate Google Calendar web link for Android/Desktop
+                return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}&location=${location}`;
+            }
+        }
+
+        // --- RSVP Submission Logic ---
+        function submitRSVP(status) {
+            const form = document.forms['rsvpForm'];
+            const nameInput = form['Name'].value.trim();
+            let countInput = form['Headcount'].value;
+
+            // Validation
+            if (!nameInput) {
+                alert('Please enter your name.');
+                return;
+            }
+            if (status === 'Attending' && (!countInput || countInput < 1)) {
+                alert('Please enter the number of guests.');
+                return;
+            }
+
+            if (status === 'Not Attending') {
+                countInput = 0;
+            }
+
+            // DOUBLE-CLICK PREVENTION: Disable inputs and buttons immediately
+            document.getElementById('guestName').disabled = true;
+            document.getElementById('guestCount').disabled = true;
+            document.getElementById('btnYes').disabled = true;
+            document.getElementById('btnNo').disabled = true;
+            
+            document.getElementById('action-buttons').style.display = 'none';
+            document.getElementById('loadingText').style.display = 'block';
+
+            const formData = new FormData();
+            formData.append('Name', nameInput);
+            formData.append('Headcount', countInput);
+            formData.append('Status', status);
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    document.getElementById('rsvpForm').style.display = 'none';
+                    document.getElementById('success-container').style.display = 'block';
+                    
+                    const msgElement = document.getElementById('msg');
+                    msgElement.style.display = 'block';
+                    
+                    if(status === 'Attending') {
+                        msgElement.innerHTML = "Wonderful! We look forward to celebrating with you.";
+                        
+                        // Show and setup the correct calendar link
+                        const calLink = document.getElementById('calendarLink');
+                        calLink.href = getCalendarLink();
+                        calLink.style.display = 'inline-block';
+                        
+                        // If it's iOS, trigger download instead of opening a new tab
+                        if(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream){
+                            calLink.removeAttribute("target");
+                            calLink.setAttribute("download", "BenZen_Namita_Wedding.ics");
+                        }
+                    } else {
+                        msgElement.innerHTML = "You will be missed. Thank you for letting us know.";
+                    }
+                })
+                .catch(error => {
+                    alert('There was an error sending your RSVP. Please try again.');
+                    // Re-enable form if it fails so they can try again
+                    document.getElementById('guestName').disabled = false;
+                    document.getElementById('guestCount').disabled = false;
+                    document.getElementById('btnYes').disabled = false;
+                    document.getElementById('btnNo').disabled = false;
+                    
+                    document.getElementById('action-buttons').style.display = 'flex';
+                    document.getElementById('loadingText').style.display = 'none';
+                });
+        }
+
+        // --- Countdown Timer Logic ---
+        const weddingDate = new Date("April 25, 2026 11:30:00").getTime();
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.getElementById("countdown-display").innerHTML = "<p style='font-family: Cormorant Garamond; font-size: 1.5rem; color: #D4AF37; margin-bottom: 15px;'>The Celebration has Begun!</p>";
+                return;
+            }
+
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("mins").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("secs").innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }, 1000);
+    </script>
+</body>
+</html>
